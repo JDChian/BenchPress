@@ -35,15 +35,15 @@ public class UIManager : MonoBehaviour
 
     public void HideAllPages()
     {
-        landingPage.SetActive(false);
+        //landingPage.SetActive(false);
         welcomePage.SetActive(false);
         setupDevicesPage.SetActive(false);
         adjustSettingsPage.SetActive(false);
         lieDownPage.SetActive(false);
         recordGripWidthPage.SetActive(false);
-        detectHandsPage.SetActive(false);
+        //detectHandsPage.SetActive(false);
         enterVRModePage.SetActive(false);
-        trainPage.SetActive(false);
+        //trainPage.SetActive(false);
     }
 
     // Adjust Settings Page
@@ -52,8 +52,8 @@ public class UIManager : MonoBehaviour
 
     public void ResetAdjustSettingsPage()
     {
-        numberOfRepetitionsPerSet.value = 2;
-        numberOfSets.value = 1;
+        //numberOfRepetitionsPerSet.value = 2;
+        //numberOfSets.value = 1;
     }
 
     public void ComfirmAdjustSettingsPage()

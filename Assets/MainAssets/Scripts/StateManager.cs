@@ -14,8 +14,9 @@ public class StateManager : MonoBehaviour
 
     void Start()
     {
-        ChangeStateToLandingPage();
-        //ChangeStateToTrain();
+        //ChangeStateToLandingPage();
+        ChangeStateToTrain();
+        //ChangeStateToRecordGripWidth();
     }
 
     void Update()
@@ -26,9 +27,9 @@ public class StateManager : MonoBehaviour
     // State
     public enum State
     {
-        Null,
+        Null,  // unused
 
-        LandingPage,
+        LandingPage,  // unused
         Welcome,
         SetupDevices,
         AdjustSettings,
@@ -69,7 +70,7 @@ public class StateManager : MonoBehaviour
             checkChangeStateCoroutine = null;
         }
 
-        //UIManager.Instance.HideAllPages();
+        UIManager.Instance.HideAllPages();
         AudioManager.Instance.StopAllInstructions();
         VisualizationManager.Instance.HideAllVisualization();
         TrainCoroutineManager.Instance.StopAllTrainCoroutines();
@@ -85,7 +86,7 @@ public class StateManager : MonoBehaviour
                 break;
 
             case State.Welcome:
-                //UIManager.Instance.welcomePage.SetActive(true);
+                UIManager.Instance.welcomePage.SetActive(true);
                 AudioManager.Instance.welcomeAudioSource.Play();
                 checkChangeStateCoroutine = StartCoroutine(
                     NotChangeStateUntil(() => !AudioManager.Instance.welcomeAudioSource.isPlaying, State.SetupDevices)
@@ -93,7 +94,7 @@ public class StateManager : MonoBehaviour
                 break;
 
             case State.SetupDevices:
-                //UIManager.Instance.setupDevicesPage.SetActive(true);
+                UIManager.Instance.setupDevicesPage.SetActive(true);
                 AudioManager.Instance.setupDevicesAudioSource.Play();
                 checkChangeStateCoroutine = StartCoroutine(
                     NotChangeStateUntil(() => SharedInfoManager.Instance.GetIsOkayRickyDetected(), State.AdjustSettings)
@@ -101,12 +102,12 @@ public class StateManager : MonoBehaviour
                 break;
 
             case State.AdjustSettings:
-                //UIManager.Instance.adjustSettingsPage.SetActive(true);
+                UIManager.Instance.adjustSettingsPage.SetActive(true);
                 AudioManager.Instance.adjustSettingsAudioSource.Play();
                 break;
 
             case State.LieDown:
-                //UIManager.Instance.lieDownPage.SetActive(true);
+                UIManager.Instance.lieDownPage.SetActive(true);
                 AudioManager.Instance.lieDownAudioSource.Play();
                 checkChangeStateCoroutine = StartCoroutine(
                     NotChangeStateUntil(() => SharedInfoManager.Instance.GetIsLying(), State.RecordGripWidth)
@@ -114,7 +115,7 @@ public class StateManager : MonoBehaviour
                 break;
 
             case State.RecordGripWidth:
-                //UIManager.Instance.recordGripWidthPage.SetActive(true);
+                UIManager.Instance.recordGripWidthPage.SetActive(true);
                 AudioManager.Instance.recordGripWidthAudioSource.Play();
                 checkChangeStateCoroutine = StartCoroutine(
                     NotChangeStateUntil(() => SharedInfoManager.Instance.GetIsOkayRickyDetected(), State.DetectHands)
@@ -131,7 +132,7 @@ public class StateManager : MonoBehaviour
                 break;
 
             case State.EnterVRMode:
-                //UIManager.Instance.enterVRModePage.SetActive(true);
+                UIManager.Instance.enterVRModePage.SetActive(true);
                 AudioManager.Instance.enterVRModeAudioSource.Play();
                 checkChangeStateCoroutine = StartCoroutine(
                     NotChangeStateUntil(() => SharedInfoManager.Instance.GetIsOkayRickyDetected(), State.Train)
